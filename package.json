@@ -1,0 +1,23 @@
+{
+  "name": "aion-drops-events-showcase",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Public-safe showcase for AION Drops Events, a futuristic location-based event discovery platform.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  }
+}

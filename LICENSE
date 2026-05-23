@@ -1,0 +1,19 @@
+Public Showcase License
+
+Copyright (c) 2026 Saman Abotaleby. All rights reserved.
+
+This repository is made publicly visible for portfolio, demonstration, review, and educational inspection only.
+
+You may:
+- View the repository contents.
+- Reference the project as part of portfolio, hiring, collaboration, or investor review.
+- Run the included public-safe preview locally for evaluation.
+
+You may not, without prior written permission:
+- Copy, redistribute, sublicense, or sell this project.
+- Use this repository as the basis for a competing product.
+- Extract branding, UI concepts, product positioning, or documentation for commercial reuse.
+- Represent this project as your own work.
+- Use any private production code, backend logic, secrets, or deployment details from related private repositories.
+
+No warranty is provided. This showcase is supplied as-is and does not grant rights to the private production codebase.
