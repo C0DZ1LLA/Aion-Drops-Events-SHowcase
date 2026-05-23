@@ -1,72 +1,49 @@
-# AION Drops Events — Public Showcase
+# AION Drops Events
 
-> Public-safe showcase repository for **AION Drops Events**, a futuristic location-based discovery platform for live events, creator drops, pop-ups, local offers, and city signals.
+**A map-first event discovery platform for live drops, pop-ups, creator signals, local offers, and time-sensitive city activity.**
 
-This repository is designed for GitHub visitors, employers, collaborators, clients, and investors. It explains the product and architecture without exposing the private production codebase.
+AION Drops Events turns a city map into a live signal layer. Instead of searching through scattered posts, stories, chat groups, flyers, and last-minute messages, visitors can open a map and see what is happening around them now.
 
----
-
-## Repository status
-
-| Area | Status |
-|---|---|
-| Repo type | Public showcase |
-| Production source code | Not included |
-| Secrets / env values | Not included |
-| Private backend logic | Not included |
-| Safe preview UI | Included |
-| Product documentation | Included |
-| Architecture summary | Included |
-
-The real production repository should remain private under a name such as:
-
-```txt
-aion-drops-events-production
-```
+![AION Drops Events preview](public/screenshots/hero-map-preview.png)
 
 ---
 
-## Product vision
+## What it does
 
-AION Drops Events turns a city map into a live signal layer. Creators, businesses, and event hosts can publish location-based drops with time windows, categories, images, and public detail pages. Visitors browse the world visually through an interactive map experience.
+Creators, local businesses, promoters, and event hosts can publish location-based drops with a time window, category, description, media, and public detail page. Visitors discover activity visually through a fast map interface.
 
-Potential use cases:
+Typical use cases:
 
-- Local events and pop-ups
-- Creator meetups
+- Pop-up events
 - Food trucks and flash offers
+- Creator meetups
 - Nightlife drops
-- Community alerts
 - Brand activations
-- Limited-time city campaigns
+- Local campaigns
+- Community alerts
+- Limited-time city experiences
 
 ---
 
-## Production system summary
+## Product direction
 
-The private production project is built around:
+The core idea is simple: **nearby activity should feel visible, alive, and time-aware.**
 
-- Next.js App Router
-- React UI
-- PostgreSQL database
-- Prisma ORM
-- Firebase Auth
-- Firebase Admin token verification
-- MapLibre GL interactive map
-- Zod validation
-- Creator dashboard
-- Public creator profiles
-- Admin moderation APIs
-- Pin reporting and safety controls
-- SEO foundation with sitemap, robots, metadata, and JSON-LD
+AION Drops Events is built around three product layers:
+
+| Layer | Purpose |
+|---|---|
+| Discovery map | Browse live pins by location, category, status, and time window |
+| Creator flow | Publish drops with identity, media, timing, and location details |
+| Moderation layer | Review reports, hide unsafe content, and protect the public map |
 
 ---
 
-## Public showcase preview
+## Current showcase
 
-This repo includes a safe visual preview shell under `app/`.
+This repository contains a polished preview interface and product documentation for the AION Drops Events concept.
 
-Run locally:
+Run it locally:
 
 ```bash
 npm install
@@ -79,7 +56,7 @@ Open:
 http://localhost:3000
 ```
 
-Build check:
+Build:
 
 ```bash
 npm run build
@@ -87,80 +64,80 @@ npm run build
 
 ---
 
-## What is intentionally excluded
+## Technical stack
 
-This public repository does **not** include:
-
-```txt
-production API routes
-admin source code
-Prisma schema and migrations
-Firebase Admin implementation
-real auth logic
-private business logic
-rate-limit implementation
-moderation internals
-.env files
-API keys
-database URLs
-service account credentials
-real user data
-```
+- Next.js App Router
+- React
+- TypeScript
+- PostgreSQL
+- Prisma
+- Firebase Auth
+- Firebase Admin
+- MapLibre GL
+- Zod
+- Vercel deployment flow
 
 ---
 
-## Repo map
+## Architecture snapshot
+
+```txt
+Visitor / Creator Browser
+        ↓
+Next.js App Router Interface
+        ↓
+Public Map + Creator Dashboard
+        ↓
+Route Handlers
+        ↓
+Auth Verification + Validation
+        ↓
+Prisma ORM
+        ↓
+PostgreSQL
+```
+
+The public interface is focused on product presentation. Sensitive server internals, credentials, production configuration, and admin implementation details are intentionally excluded.
+
+---
+
+## Repository map
 
 ```txt
 app/
-  page.tsx              Public-safe showcase landing page
+  page.tsx              Showcase landing page
   layout.tsx            Metadata and root layout
-  globals.css           Futuristic visual system
+  globals.css           Visual system
 
 docs/
-  PRODUCT_BRIEF.md      Product story and value proposition
-  ARCHITECTURE.md       Safe architecture summary
-  SHOWCASE_GUIDE.md     How to use this public repo
-  SECURITY.md           Public/private boundary rules
-  ROADMAP.md            Future direction
+  PRODUCT_BRIEF.md      Product vision and use cases
+  ARCHITECTURE.md       High-level system design
+  SECURITY.md           Security boundary notes
+  ROADMAP.md            Product and engineering direction
 
 public/
-  screenshots/          Add sanitized screenshots here
-  brand/                Add public-safe brand assets here
+  screenshots/          Sanitized product screenshots
+  brand/                Public brand assets
 ```
 
 ---
 
-## Suggested GitHub settings
-
-Recommended public repo name:
+## Screenshots to add
 
 ```txt
-aion-drops-events-showcase
+public/screenshots/hero-map-preview.png
+public/screenshots/creator-dashboard-preview.png
+public/screenshots/pin-detail-preview.png
+public/screenshots/mobile-preview.png
+public/screenshots/architecture-preview.png
 ```
 
-Recommended visibility:
-
-```txt
-PUBLIC
-```
-
-Recommended GitHub About section:
-
-```txt
-A futuristic map-based event discovery platform. Public showcase only; production source remains private.
-```
-
-Suggested topics:
-
-```txt
-nextjs react maplibre prisma postgres firebase event-discovery location-based-app portfolio-project
-```
+Use images that show product flow, not secrets, admin credentials, database URLs, private keys, user emails, or internal dashboards with sensitive data.
 
 ---
 
 ## License
 
-This showcase repository is published under a restrictive public showcase license. See [`LICENSE`](LICENSE).
+Published under a restrictive showcase license. The material is visible for review and portfolio purposes, not for cloning, resale, or commercial reuse.
 
-The code and documentation are visible for portfolio/review purposes only. They are not open-source product rights for cloning, resale, or commercial reuse.
+See [`LICENSE`](LICENSE).

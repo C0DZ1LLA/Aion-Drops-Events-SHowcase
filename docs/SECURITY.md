@@ -1,29 +1,43 @@
-# Security Boundary
+# Security Notes
 
-This public repository is not the production source of truth. It is a showcase layer.
+AION Drops Events separates public browsing from protected publishing and administration.
 
-## Safe to publish
+## Safe public surface
 
-- Product description
-- High-level architecture
+- Approved public drops
+- Public creator information
 - Sanitized screenshots
-- Demo UI shell
-- Public roadmap
-- Non-sensitive setup instructions
+- Product documentation
+- Non-sensitive UI preview
 
-## Not safe to publish
+## Protected surface
 
-- Production `.env` files
-- Database URLs
-- Firebase service account values
-- Admin route implementation
-- Private business logic
-- User data
-- Logs
-- Secret API keys
-- Payment provider secrets
-- Internal moderation rules if commercially sensitive
+- Creator publishing actions
+- Saved items
+- Reporting actions
+- Admin review tools
+- Moderation decisions
+- Database writes
 
-## Reporting issues
+## Never commit
 
-For sensitive security issues, do not open a public GitHub issue containing exploit details. Contact the repository owner privately.
+```txt
+.env
+.env.local
+DATABASE_URL
+Firebase private keys
+Firebase service account JSON
+Stripe/OpenAI/API secrets
+production admin emails
+real user exports
+database dumps
+```
+
+## Production principles
+
+- Verify identity server-side before protected writes
+- Validate incoming payloads before database access
+- Keep credentials outside GitHub
+- Use role checks for admin actions
+- Hide unsafe or reported records from public browsing
+- Keep audit trails for moderation-sensitive actions

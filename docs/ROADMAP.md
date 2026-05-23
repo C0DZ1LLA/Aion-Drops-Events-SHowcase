@@ -1,30 +1,33 @@
 # Roadmap
 
-## Product roadmap
+## Product
 
-- Production media uploads and moderation queue
-- Creator analytics dashboard
+- Live city launch pages
+- Creator profiles
 - Saved drops and user collections
 - Business/promoter profiles
-- Advanced event filters
-- Push/email notifications
+- Advanced filters
+- Event reminders
+- Email or push notifications
 - Paid boosted drops
-- City launch pages
+- Creator analytics
 - Mobile-first refinements
 
-## Engineering roadmap
+## Engineering
 
-- Redis-backed rate limits for distributed deployments
-- Full media pipeline with ownership checks
-- Stronger abuse review tooling
-- Automated test suite
-- Observability and structured logs
-- Admin analytics panel
-- Internationalization support
+- Stronger rate limits
+- Media upload pipeline
+- Ownership checks for uploaded media
+- Moderation queue
+- Structured logs
+- Automated tests
+- Admin analytics
+- Internationalization
+- Performance tuning for dense city maps
 
-## Showcase roadmap
+## Presentation
 
-- Add sanitized screenshots
-- Add short demo GIF/video
-- Add architecture image
-- Add live Vercel showcase deployment link
+- Add polished screenshots
+- Add short demo video or GIF
+- Add architecture visual
+- Add live Vercel preview link

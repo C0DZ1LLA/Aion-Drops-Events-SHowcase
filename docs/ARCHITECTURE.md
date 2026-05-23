@@ -1,41 +1,64 @@
-# Architecture — Public Summary
+# Architecture
 
-This document describes the architecture at a safe level for a public GitHub showcase. It avoids private implementation details.
-
-## High-level system
+## System overview
 
 ```txt
-User browser
-  -> Next.js App Router pages
-  -> Public map and creator flows
-  -> Server route handlers
-  -> Auth verification boundary
-  -> Prisma ORM
-  -> PostgreSQL
+Browser
+  → Next.js App Router
+  → Public discovery pages
+  → Creator publishing flow
+  → Server route handlers
+  → Auth and validation boundary
+  → Prisma
+  → PostgreSQL
 ```
 
-## Production components
+## Main components
 
-| Layer | Role |
+| Component | Role |
 |---|---|
-| Next.js App Router | Public pages, dashboard pages, metadata, routing |
-| React | Interactive UI and creator workflows |
-| MapLibre GL | Interactive map experience |
-| Firebase Auth | User login and identity |
+| Next.js App Router | Product pages, routing, metadata, dashboard views |
+| React | Interactive interface and creator workflows |
+| MapLibre GL | Map experience and pin rendering |
+| Firebase Auth | User identity and login flow |
 | Firebase Admin | Server-side token verification |
 | Prisma | Typed database access |
-| PostgreSQL | Persistent user, pin, report, and saved-pin data |
-| Zod | API payload validation |
-| Vercel | Recommended deployment target |
+| PostgreSQL | Persistent pins, users, reports, and saved items |
+| Zod | Request validation |
+| Vercel | Deployment path |
 
-## Public/private source split
+## Main flows
 
-The public showcase repository contains visual and documentation assets. The private production repository contains the real application code, protected APIs, database schema, migrations, Firebase Admin logic, and deployment configuration.
+### Public discovery
 
-## Security boundaries
+```txt
+Visitor opens map
+  → app loads active drops
+  → map renders pins
+  → visitor filters by category/status
+  → visitor opens detail page
+```
 
-- Browser clients never receive database credentials.
-- Protected actions require verified identity.
-- Admin actions require server-side role checks.
-- Public search/browse endpoints filter unsafe or hidden records.
-- Environment variables are managed outside GitHub.
+### Creator publishing
+
+```txt
+Creator signs in
+  → creates a drop
+  → payload is validated
+  → server verifies identity
+  → drop is saved
+  → public map receives the new signal
+```
+
+### Moderation
+
+```txt
+Visitor reports unsafe drop
+  → report is stored
+  → admin reviews report
+  → unsafe content can be hidden or removed
+```
+
+## Security boundary
+
+Public browsing can expose approved map records. Protected actions require identity verification. Admin actions require server-side role checks. Secrets and service credentials stay outside the repository.
